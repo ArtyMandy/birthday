@@ -203,7 +203,7 @@ let encrypted = null;
 
 async function loadEncrypted(onProgress) {
   if (encrypted) return encrypted;
-  const res = await fetch(ENCRYPTED_FILE, { cache: "force-cache" });
+  const res = await fetch(ENCRYPTED_FILE, { cache: "no-cache" });
   if (!res.ok) throw new Error("Datei nicht gefunden");
   const total = +res.headers.get("Content-Length") || 0;
   const reader = res.body.getReader();
